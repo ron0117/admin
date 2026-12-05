@@ -38,3 +38,19 @@ export function fetchPointLedgers(params: Api.Points.LedgerListQuery) {
     params
   });
 }
+
+export function fetchPointStatsExport(params: Api.Points.StatsQuery) {
+  return nestRequest<Api.Points.StatsResp>({
+    url: '/admin/points/stats/export',
+    method: 'get',
+    params
+  });
+}
+
+export function fetchPointLedgersExport(params: Omit<Api.Points.LedgerListQuery, 'page' | 'pageSize'>) {
+  return nestRequest<Api.Points.LedgerExportResp>({
+    url: '/admin/point-ledgers/export',
+    method: 'get',
+    params
+  });
+}

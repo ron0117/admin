@@ -118,15 +118,15 @@ onMounted(loadList);
 
 <template>
   <JQCustomPage>
-    <div class="mb-12px flex justify-end">
-      <ElButton type="primary" @click="openCreate">新增黑名单</ElButton>
-    </div>
     <JQSearch :form-items="searchItems" :initial-data="{ keyword: '', status: '' }" @search="onSearch" @reset="onSearch({})" />
     <JQDataTable
       :data="rows" :columns="columns" :loading="loading" :pagination="pagination" module-name="IP 黑名单"
       class="min-h-0 flex-1" row-key="id" @refresh="loadList"
       @pagination-change="({ currentPage, pageSize }) => { pagination.currentPage = currentPage; pagination.pageSize = pageSize; loadList(); }"
     >
+      <template #header-prefix>
+        <ElButton type="primary" @click="openCreate">新增黑名单</ElButton>
+      </template>
       <template #status="{ row }"><ElTag :type="statusType(row.effectiveStatus)" size="small">{{ statusText(row.effectiveStatus) }}</ElTag></template>
       <template #expiresAt="{ row }">{{ row.expiresAt ? formatTime(row.expiresAt) : '永久' }}</template>
       <template #lastHitAt="{ row }">{{ formatTime(row.lastHitAt) }}</template>

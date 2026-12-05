@@ -888,6 +888,7 @@ declare namespace App {
             copyId: string;
             copySuccess: string;
             copyFailed: string;
+            exportAll: string;
           };
           stats: {
             title: string;
@@ -917,6 +918,7 @@ declare namespace App {
             share: string;
             keyword: string;
             dash: string;
+            exportAll: string;
           };
           menu: {
             inspire: string;

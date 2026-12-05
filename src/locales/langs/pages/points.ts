@@ -53,7 +53,8 @@ const points_cn: App.I18n.Schema['page']['points'] = {
     statusRefunded: '已退还',
     copyId: '复制 ID',
     copySuccess: '已复制请求 ID',
-    copyFailed: '复制失败'
+    copyFailed: '复制失败',
+    exportAll: '导出全部'
   },
   stats: {
     title: '积分统计',
@@ -82,7 +83,8 @@ const points_cn: App.I18n.Schema['page']['points'] = {
     feature: '功能',
     share: '占本期总消耗',
     keyword: '邮箱 / 用户名',
-    dash: '—'
+    dash: '—',
+    exportAll: '导出全部'
   },
   menu: {
     inspire: '灵感创作',
@@ -228,7 +230,8 @@ const points_tw: App.I18n.Schema['page']['points'] = {
     statusRefunded: '已退還',
     copyId: '複製 ID',
     copySuccess: '已複製請求 ID',
-    copyFailed: '複製失敗'
+    copyFailed: '複製失敗',
+    exportAll: '匯出全部'
   },
   stats: {
     title: '積分統計',
@@ -257,7 +260,8 @@ const points_tw: App.I18n.Schema['page']['points'] = {
     feature: '功能',
     share: '佔本期總消耗',
     keyword: '信箱 / 使用者名稱',
-    dash: '—'
+    dash: '—',
+    exportAll: '匯出全部'
   },
   rechargePackages: {
     title: '充值管理',
@@ -403,7 +407,8 @@ const points_us: App.I18n.Schema['page']['points'] = {
     statusRefunded: 'Refunded',
     copyId: 'Copy ID',
     copySuccess: 'Request ID copied',
-    copyFailed: 'Copy failed'
+    copyFailed: 'Copy failed',
+    exportAll: 'Export all'
   },
   stats: {
     title: 'Point stats',
@@ -432,7 +437,8 @@ const points_us: App.I18n.Schema['page']['points'] = {
     feature: 'Feature',
     share: 'Share of total',
     keyword: 'Email / username',
-    dash: '—'
+    dash: '—',
+    exportAll: 'Export all'
   },
   rechargePackages: {
     title: 'Recharge tiers',

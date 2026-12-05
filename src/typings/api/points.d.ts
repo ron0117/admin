@@ -120,6 +120,10 @@ declare namespace Api {
       byFeature: StatsFeature[];
     }
 
+    interface LedgerExportResp {
+      items: Ledger[];
+    }
+
     interface StatsUsersQuery extends StatsQuery {
       keyword?: string;
       page?: number;

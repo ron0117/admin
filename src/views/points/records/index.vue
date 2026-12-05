@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
+import dayjs from 'dayjs';
 import type { FormItem } from '@/components';
 import { JQCustomPage, JQDataTable, JQSearch } from '@/components';
-import { fetchPointLedgers } from '@/service/api';
-import { getCurrentMonthDatetimeRange, parseSearchTimeRange } from '@/utils/time';
+import { fetchPointLedgers, fetchPointLedgersExport } from '@/service/api';
+import { downloadWorkbook } from '@/utils/points/export-workbook';
+import { formatTime, getCurrentMonthDatetimeRange, parseSearchTimeRange } from '@/utils/time';
 import { $t } from '@/locales';
 
 const [defaultFrom, defaultTo] = getCurrentMonthDatetimeRange();
@@ -22,6 +24,7 @@ const MENU_CODES: Array<{ code: string; nameKey: string }> = [
 ];
 
 const loading = ref(false);
+const exporting = ref(false);
 const rows = ref<Api.Points.Ledger[]>([]);
 const pagination = reactive({
   currentPage: 1,
@@ -213,6 +216,64 @@ const handleReset = () => {
   pagination.currentPage = 1;
 };
 
+const exportAll = async () => {
+  exporting.value = true;
+  try {
+    const { data, error } = await fetchPointLedgersExport({
+      keyword: query.keyword || undefined,
+      type: query.type || undefined,
+      menuCode: query.menuCode || undefined,
+      status: query.status || undefined,
+      from: query.from,
+      to: query.to
+    });
+    if (error || !data) {
+      window.$message?.error($t('common.fileIO.exportFailed'));
+      return;
+    }
+    if (data.items.length === 0) {
+      window.$message?.warning($t('common.fileIO.noDataToExport'));
+      return;
+    }
+    downloadWorkbook(`${$t('page.points.records.title')}-${dayjs().format('YYYYMMDD-HHmmss')}`, [
+      {
+        name: $t('page.points.records.title'),
+        headers: [
+          $t('page.points.records.time'),
+          $t('page.points.records.user'),
+          $t('page.points.records.role'),
+          $t('page.points.records.type'),
+          $t('page.points.records.featureSpec'),
+          $t('page.points.records.quantity'),
+          $t('page.points.records.delta'),
+          $t('page.points.records.balanceAfter'),
+          $t('page.points.records.requestId'),
+          $t('page.points.records.status'),
+          $t('page.points.records.remark')
+        ],
+        rows: data.items.map(row => [
+          formatTime(row.createdAt),
+          userText(row),
+          rolesText(row),
+          typeLabel(row.type),
+          featureText(row),
+          row.quantity ?? '—',
+          signedAmount(row),
+          row.balanceAfter,
+          row.requestId || '—',
+          statusLabel(row.status),
+          row.remark || '—'
+        ])
+      }
+    ]);
+    window.$message?.success($t('common.fileIO.exportSuccess'));
+  } catch {
+    window.$message?.error($t('common.fileIO.exportFailed'));
+  } finally {
+    exporting.value = false;
+  }
+};
+
 const copyRequestId = async (id: string) => {
   try {
     await navigator.clipboard.writeText(id);
@@ -243,6 +304,11 @@ const copyRequestId = async (id: string) => {
         }
       "
     >
+      <template #header-prefix>
+        <ElButton type="primary" plain :loading="exporting" @click="exportAll">
+          {{ $t('page.points.records.exportAll') }}
+        </ElButton>
+      </template>
       <template #user="{ row }">
         {{ userText(ledgerRow(row)) }}
       </template>

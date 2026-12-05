@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
+import dayjs from 'dayjs';
 import type { FormItem } from '@/components';
 import { JQCustomPage, JQDataTable, JQSearch } from '@/components';
-import { fetchPointStats, fetchPointStatsUsers } from '@/service/api';
+import { fetchPointStats, fetchPointStatsExport, fetchPointStatsUsers } from '@/service/api';
+import { downloadWorkbook } from '@/utils/points/export-workbook';
 import { parseSearchTimeRange } from '@/utils/time';
 import { $t } from '@/locales';
 
@@ -10,6 +12,7 @@ defineOptions({ name: 'PointsStats' });
 
 const activeTab = ref('user');
 const loading = ref(false);
+const exporting = ref(false);
 const stats = ref<Api.Points.StatsResp | null>(null);
 const users = ref<Api.Points.StatsUser[]>([]);
 const rangeQuery = ref<Api.Points.StatsQuery>({});
@@ -27,20 +30,7 @@ const searchItems = computed<FormItem[]>(() => [
   }
 ]);
 
-const featureRows = computed(() => {
-  const list = stats.value?.byFeature ?? [];
-  const total = stats.value?.total ?? 0;
-  if (total === 0 || list.length === 0) {
-    return list.map(row => ({ ...row, share: '0%' }));
-  }
-  const tenths = list.map(row => Math.round((row.netPoints / total) * 1000));
-  let used = 0;
-  return list.map((row, index) => {
-    const value = index === list.length - 1 ? 1000 - used : tenths[index];
-    if (index < list.length - 1) used += tenths[index];
-    return { ...row, share: `${(value / 10).toFixed(1)}%` };
-  });
-});
+const featureRows = computed(() => withShare(stats.value?.byFeature ?? [], stats.value?.total ?? 0));
 
 const userColumns = computed(() => [
   { prop: 'displayName', label: $t('page.points.records.user'), minWidth: 140 },
@@ -100,6 +90,79 @@ function handleSearch(data: Record<string, unknown>) {
   loadStats();
   loadUsers();
 }
+
+function withShare<T extends { netPoints: number }>(list: T[], total: number) {
+  if (total === 0 || list.length === 0) {
+    return list.map(row => ({ ...row, share: '0%' }));
+  }
+  const tenths = list.map(row => Math.round((row.netPoints / total) * 1000));
+  let used = 0;
+  return list.map((row, index) => {
+    const value = index === list.length - 1 ? 1000 - used : tenths[index];
+    if (index < list.length - 1) used += tenths[index];
+    return { ...row, share: `${(value / 10).toFixed(1)}%` };
+  });
+}
+
+async function exportAll() {
+  exporting.value = true;
+  try {
+    const { data, error } = await fetchPointStatsExport(rangeQuery.value);
+    if (error || !data) {
+      window.$message?.error($t('common.fileIO.exportFailed'));
+      return;
+    }
+    if (data.byUser.length === 0 && data.byRole.length === 0 && data.byFeature.length === 0) {
+      window.$message?.warning($t('common.fileIO.noDataToExport'));
+      return;
+    }
+    const features = withShare(data.byFeature, data.total);
+    downloadWorkbook(`${$t('page.points.stats.title')}-${dayjs().format('YYYYMMDD-HHmmss')}`, [
+      {
+        name: $t('page.points.stats.byUser'),
+        headers: [
+          $t('page.points.records.user'),
+          $t('page.points.stats.email'),
+          $t('page.points.stats.roles'),
+          $t('page.points.stats.netPoints'),
+          $t('page.points.stats.consumeCount')
+        ],
+        rows: data.byUser.map(row => [
+          row.displayName,
+          row.email,
+          rolesText(row),
+          row.netPoints,
+          row.consumeCount
+        ])
+      },
+      {
+        name: $t('page.points.stats.byRole'),
+        headers: [
+          $t('page.points.records.role'),
+          $t('common.status'),
+          $t('page.points.stats.netPoints'),
+          $t('page.points.stats.userCount')
+        ],
+        rows: data.byRole.map(row => [row.name, roleStatus(row), row.netPoints, row.userCount])
+      },
+      {
+        name: $t('page.points.stats.byFeature'),
+        headers: [
+          $t('page.points.stats.feature'),
+          $t('page.points.stats.netPoints'),
+          $t('page.points.stats.consumeCount'),
+          $t('page.points.stats.share')
+        ],
+        rows: features.map(row => [row.name, row.netPoints, row.consumeCount, row.share])
+      }
+    ]);
+    window.$message?.success($t('common.fileIO.exportSuccess'));
+  } catch {
+    window.$message?.error($t('common.fileIO.exportFailed'));
+  } finally {
+    exporting.value = false;
+  }
+}
 </script>
 
 <template>
@@ -123,6 +186,11 @@ function handleSearch(data: Record<string, unknown>) {
             }
           "
         >
+          <template #header-prefix>
+            <ElButton type="primary" plain :loading="exporting" @click="exportAll">
+              {{ $t('page.points.stats.exportAll') }}
+            </ElButton>
+          </template>
           <template #roles="{ row }">
             {{ rolesText(row as Api.Points.StatsUser) }}
           </template>
@@ -137,6 +205,11 @@ function handleSearch(data: Record<string, unknown>) {
           row-key="name"
           @refresh="loadStats"
         >
+          <template #header-prefix>
+            <ElButton type="primary" plain :loading="exporting" @click="exportAll">
+              {{ $t('page.points.stats.exportAll') }}
+            </ElButton>
+          </template>
           <template #status="{ row }">
             {{ roleStatus(row as Api.Points.StatsRole) }}
           </template>
@@ -150,7 +223,13 @@ function handleSearch(data: Record<string, unknown>) {
           :show-pagination="false"
           row-key="name"
           @refresh="loadStats"
-        />
+        >
+          <template #header-prefix>
+            <ElButton type="primary" plain :loading="exporting" @click="exportAll">
+              {{ $t('page.points.stats.exportAll') }}
+            </ElButton>
+          </template>
+        </JQDataTable>
       </ElTabPane>
     </ElTabs>
   </JQCustomPage>
