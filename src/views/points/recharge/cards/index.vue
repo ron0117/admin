@@ -117,8 +117,8 @@ const formItems = computed<FormItem[]>(() => [
     label: $t('page.points.rechargeCards.generatePoints'),
     type: 'number',
     span: 2,
-    componentProps: { min: 1, step: 1, precision: 0, controls: true },
-    rules: [{ required: true, type: 'number', min: 1, trigger: 'blur' }]
+    componentProps: { min: 0.5, step: 0.5, precision: 2, controls: true },
+    rules: [{ required: true, type: 'number', min: 0.5, trigger: 'blur' }]
   },
   {
     prop: 'batchNote',

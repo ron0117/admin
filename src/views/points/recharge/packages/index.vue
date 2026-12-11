@@ -51,7 +51,7 @@ const formItems = computed<FormItem[]>(() => [
     label: $t('page.points.rechargePackages.basePoints'),
     type: 'number',
     span: 2,
-    componentProps: { min: 0, step: 1, precision: 0, controls: true },
+    componentProps: { min: 0, step: 0.5, precision: 2, controls: true },
     rules: [{ required: true, type: 'number', min: 0, trigger: 'blur' }]
   },
   {
@@ -59,7 +59,7 @@ const formItems = computed<FormItem[]>(() => [
     label: $t('page.points.rechargePackages.bonusPoints'),
     type: 'number',
     span: 2,
-    componentProps: { min: 0, step: 1, precision: 0, controls: true }
+    componentProps: { min: 0, step: 0.5, precision: 2, controls: true }
   },
   {
     prop: 'sort',

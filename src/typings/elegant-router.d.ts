@@ -37,6 +37,7 @@ declare module "@elegant-router/types" {
     "ai-config": "/ai-config";
     "demo": "/demo";
     "home": "/home";
+    "image-distribution-rollout": "/image-distribution-rollout";
     "ip-blocklist": "/ip-blocklist";
     "login": "/login/:module(pwd-login)?";
     "logs": "/logs";
@@ -106,6 +107,7 @@ declare module "@elegant-router/types" {
     | "ai-config"
     | "demo"
     | "home"
+    | "image-distribution-rollout"
     | "ip-blocklist"
     | "login"
     | "logs"
@@ -139,6 +141,7 @@ declare module "@elegant-router/types" {
     | "ai-config"
     | "demo"
     | "home"
+    | "image-distribution-rollout"
     | "ip-blocklist"
     | "logs"
     | "manage_admin"

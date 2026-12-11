@@ -294,6 +294,7 @@ const local: App.I18n.Schema = {
   },
   route: {
     'ai-config': '模型服務',
+    'image-distribution-rollout': '圖片分發灰度',
     'proxy-models': '當前模型',
     'ip-blocklist': 'IP 黑名單',
     'upstream-risk': '上游風控',

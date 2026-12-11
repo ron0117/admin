@@ -171,7 +171,7 @@ const points_cn: App.I18n.Schema['page']['points'] = {
     amount: '数量',
     days: '天数',
     remark: '备注',
-    amountInvalid: '请输入大于 0 的整数',
+    amountInvalid: '请输入大于 0 的数字，最多 2 位小数',
     daysInvalid: '请输入大于 0 的整数天数',
     remarkRequired: '请填写调账备注'
   }
@@ -348,7 +348,7 @@ const points_tw: App.I18n.Schema['page']['points'] = {
     amount: '數量',
     days: '天數',
     remark: '備註',
-    amountInvalid: '請輸入大於 0 的整數',
+    amountInvalid: '請輸入大於 0 的數字，最多 2 位小數',
     daysInvalid: '請輸入大於 0 的整數天數',
     remarkRequired: '請填寫調帳備註'
   }
@@ -525,7 +525,7 @@ const points_us: App.I18n.Schema['page']['points'] = {
     amount: 'Amount',
     days: 'Days',
     remark: 'Remark',
-    amountInvalid: 'Enter an integer greater than 0',
+    amountInvalid: 'Enter a number greater than 0, with up to 2 decimal places',
     daysInvalid: 'Enter a whole number of days greater than 0',
     remarkRequired: 'Remark is required'
   }

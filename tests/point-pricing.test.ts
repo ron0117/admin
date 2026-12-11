@@ -38,8 +38,8 @@ test('old servers do not receive an unsupported local spec; unknown specs surviv
     ]
   );
 });
-test('image and copy prices are accepted, but missing, negative and fractional prices are rejected', () => {
-  for (const unitPoints of [10, 3, 0]) {
+test('image and copy prices accept half-point values, but missing, negative and invalid prices are rejected', () => {
+  for (const unitPoints of [10, 3, 1.5, 0.5, 0]) {
     assert.deepEqual(
       pointPricesPayload([{ specKey: 'default', unitPoints: 0 }], {
         unitPoints
@@ -47,7 +47,7 @@ test('image and copy prices are accepted, but missing, negative and fractional p
       [{ specKey: 'default', unitPoints }]
     );
   }
-  for (const unitLocal of [undefined, -1, 1.5, Number.NaN]) {
+  for (const unitLocal of [undefined, -1, 1.234, Number.NaN]) {
     assert.throws(() => pointPricesPayload([{ specKey: 'local', unitPoints: 1 }], { unitLocal }));
   }
 });

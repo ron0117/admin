@@ -74,6 +74,17 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
+    name: 'image-distribution-rollout',
+    path: '/image-distribution-rollout',
+    component: 'layout.base$view.image-distribution-rollout',
+    meta: {
+      title: 'image-distribution-rollout',
+      i18nKey: 'route.image-distribution-rollout',
+      icon: 'mdi:account-switch-outline',
+      order: 5
+    }
+  },
+  {
     name: 'ip-blocklist',
     path: '/ip-blocklist',
     component: 'layout.base$view.ip-blocklist',

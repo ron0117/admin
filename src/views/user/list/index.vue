@@ -143,12 +143,12 @@ const adjustFormItems = computed<FormItem[]>(() => [
     label: $t('page.points.user.amount'),
     type: 'number',
     span: 2,
-    componentProps: { min: 1, step: 1, precision: 0 },
+    componentProps: { min: 0.01, step: 0.01, precision: 2 },
     rules: [
       {
         required: true,
-        type: 'integer',
-        min: 1,
+        type: 'number',
+        min: 0.01,
         message: $t('page.points.user.amountInvalid'),
         trigger: 'blur'
       }
@@ -204,6 +204,7 @@ const durationFormItems = computed<FormItem[]>(() => [
 ]);
 
 const columns = computed(() => [
+  { prop: 'id', label: 'UUID', minWidth: 280, slot: 'uuid' },
   { prop: 'email', label: $t('page.manage.user.userEmail'), minWidth: 200 },
   { prop: 'username', label: $t('page.manage.user.userName'), minWidth: 120 },
   { prop: 'roles', label: $t('page.manage.user.userRole'), minWidth: 180, slot: 'roles' },
@@ -439,6 +440,9 @@ onMounted(() => {
         }
       "
     >
+      <template #uuid="{ row }">
+        <span class="font-mono text-12px">{{ userRow(row).id }}</span>
+      </template>
       <template #roles="{ row }">
         {{ rolesText(userRow(row)) }}
       </template>

@@ -303,6 +303,7 @@ const local: App.I18n.Schema = {
     404: '页面不存在',
     500: '服务器错误',
     home: '首页',
+    'image-distribution-rollout': '图片分发灰度',
     demo: '组件示例',
     manage: '账号管理',
     manage_admin: '管理员列表',

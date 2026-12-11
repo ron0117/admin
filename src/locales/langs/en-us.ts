@@ -294,6 +294,7 @@ const local: App.I18n.Schema = {
   },
   route: {
     'ai-config': 'Model Services',
+    'image-distribution-rollout': 'Image Distribution Rollout',
     'proxy-models': 'Current Models',
     'ip-blocklist': 'IP Blocklist',
     'upstream-risk': 'Upstream Risk',

@@ -9,3 +9,4 @@ export * from './upstream-risk';
 export * from './recharge';
 export * from './route';
 export * from './upload';
+export * from './image-distribution-rollout';

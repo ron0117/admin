@@ -183,6 +183,7 @@ const routeMap: RouteMap = {
   "ai-config": "/ai-config",
   "demo": "/demo",
   "home": "/home",
+  "image-distribution-rollout": "/image-distribution-rollout",
   "ip-blocklist": "/ip-blocklist",
   "login": "/login/:module(pwd-login)?",
   "logs": "/logs",

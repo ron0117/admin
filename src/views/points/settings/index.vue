@@ -41,10 +41,10 @@ const columns = computed(() => [
 const formItems = computed<FormItem[]>(() => {
   const isLive = editing.value?.menuCode === LIVE_MENU;
   const isCopywrite = editing.value?.menuCode === COPYWRITE_MENU;
-  const intRule = [
+  const pointRule = [
     {
       required: true,
-      type: 'integer' as const,
+      type: 'number' as const,
       min: 0,
       message: $t('page.points.settings.unitInvalid'),
       trigger: 'blur'
@@ -55,8 +55,8 @@ const formItems = computed<FormItem[]>(() => {
     label,
     type: 'number',
     span: 2,
-    componentProps: { min: 0, step: 1, precision: 0, controls: true },
-    rules: intRule
+    componentProps: { min: 0, step: 0.5, precision: 2, controls: true },
+    rules: pointRule
   });
   const textareaItem = (
     prop: string,
